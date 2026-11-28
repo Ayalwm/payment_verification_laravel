@@ -1,6 +1,8 @@
-# Payment Verification API
+# Payment Verification API (Laravel)
 
-A simple Laravel API for verifying payment transactions from Ethiopian banks (CBE, BOA, Telebirr) using direct API calls and image processing with OCR.
+A Laravel API that verifies payments from Ethiopian banks and mobile money: **CBE**, **Bank of Abyssinia (BOA)** and **Telebirr**. Send a transaction ID, or upload a screenshot of the receipt and the API reads it with Gemini OCR, then returns whether the payment is real along with its details.
+
+This is the PHP/Laravel version of my [FastAPI payment verification service](https://github.com/Ayalwm/payment_verification). It is set up to deploy on Railway (`railway.json`).
 
 ## Quick Start
 
@@ -44,3 +46,11 @@ A simple Laravel API for verifying payment transactions from Ethiopian banks (CB
 -   Composer
 -   Chrome/Chromium (for Telebirr)
 -   Gemini API key (for image processing)
+
+## Project structure
+
+```
+app/Http/Controllers/   CBE, BOA, Telebirr and image-verification controllers
+app/Services/           One service per provider + ImageProcessor (Gemini OCR)
+routes/api.php          API routes
+```
